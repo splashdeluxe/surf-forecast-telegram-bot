@@ -1,0 +1,388 @@
+#!/usr/bin/env python3
+"""telegram — Telegram Bot API helper.
+
+Commands:
+  telegram me
+      Call getMe. Proves the token works and names the bot.
+  telegram updates [--offset N] [--timeout S]
+      Call getUpdates. Shows who recently started or messaged the bot, with
+      their chat_id. Use this to find a recipient's chat_id after they tap Start.
+  telegram send <chat_id> <text> [--parse-mode Markdown]
+      Send a message to a chat_id.
+
+Auth: the bot token comes from the TELEGRAM_BOT_TOKEN environment
+variable, or from a .env file next to this script or in the repo root
+(a line "TELEGRAM_BOT_TOKEN=..."). Get a token from @BotFather.
+The token goes in the URL path (/bot<token>/...). Never commit it.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+import os
+
+BASE_TEMPLATE = "https://api.telegram.org/bot{}/"
+_TOKEN = None
+
+
+def bot_token() -> str:
+    global _TOKEN
+    if _TOKEN:
+        return _TOKEN
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not tok:
+        here = os.path.dirname(os.path.abspath(__file__))
+        for cand in (os.path.join(here, ".env"),
+                     os.path.join(here, "..", ".env"),
+                     os.path.join(os.getcwd(), ".env")):
+            try:
+                for line in open(cand, encoding="utf-8"):
+                    line = line.strip()
+                    if line.startswith("TELEGRAM_BOT_TOKEN="):
+                        tok = line.split("=", 1)[1].strip().strip('"').strip("'")
+                        break
+            except OSError:
+                pass
+            if tok:
+                break
+    if not tok:
+        raise RuntimeError("TELEGRAM_BOT_TOKEN is not set. Copy .env.example "
+                           "to .env and put your @BotFather token in it.")
+    _TOKEN = tok
+    return tok
+
+
+def api_url(method: str) -> str:
+    return BASE_TEMPLATE.replace("{}", bot_token(), 1) + method
+
+
+def api(method: str, params: dict | None = None) -> dict:
+    url = api_url(method)
+    data = None
+    headers = {"Accept": "application/json"}
+    if params:
+        data = urllib.parse.urlencode(params).encode("utf-8")
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
+    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:2000]
+        raise RuntimeError(f"Telegram API {e.code}: {detail}") from e
+    out = json.loads(raw.decode("utf-8"))
+    if not out.get("ok"):
+        raise RuntimeError(f"Telegram API error: {out}")
+    return out["result"]
+
+
+def api_json(method: str, params: dict) -> dict:
+    """POST with a JSON body (needed for sendWidget's long HTML string)."""
+    url = api_url(method)
+    data = json.dumps(params).encode("utf-8")
+    headers = {"Accept": "application/json", "Content-Type": "application/json"}
+    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:2000]
+        raise RuntimeError(f"Telegram API {e.code}: {detail}") from e
+    out = json.loads(raw.decode("utf-8"))
+    if not out.get("ok"):
+        raise RuntimeError(f"Telegram API error: {out}")
+    return out["result"]
+
+
+def cmd_send_widget(args: argparse.Namespace) -> int:
+    with open(args.html_file, encoding="utf-8") as f:
+        html = f.read()
+    params: dict = {"chat_id": args.chat_id, "html": html}
+    if args.caption:
+        params["caption"] = args.caption
+        params["parse_mode"] = "HTML"
+    if args.chat_data:
+        params["chat_data"] = args.chat_data
+    if args.url_button:
+        label, _, url = args.url_button.partition("|")
+        params["reply_markup"] = {"inline_keyboard": [[{"text": label, "url": url}]]}
+    if args.webapp_button:
+        label, _, url = args.webapp_button.partition("|")
+        params["reply_markup"] = {"inline_keyboard": [[{"text": label, "web_app": {"url": url}}]]}
+    result = api_json("sendWidget", params)
+    widget = result.get("widget") or {}
+    print(json.dumps({"message_id": result.get("message_id"),
+                      "chat": result.get("chat"),
+                      "widget_keys": sorted(widget.keys())}, indent=2))
+    return 0
+
+
+def cmd_send_photo(args: argparse.Namespace) -> int:
+    """sendPhoto with a multipart upload (photo fallback for widget cards)."""
+    import mimetypes
+    import uuid
+
+    boundary = "----tg" + uuid.uuid4().hex
+    fields: dict = {"chat_id": str(args.chat_id)}
+    if args.caption:
+        fields["caption"] = args.caption
+        fields["parse_mode"] = "HTML"
+    rows = []
+    if getattr(args, "webapp_button", None):
+        label, _, url = args.webapp_button.partition("|")
+        rows.append([{"text": label, "web_app": {"url": url}}])
+    if args.url_button:
+        label, _, url = args.url_button.partition("|")
+        rows.append([{"text": label, "url": url}])
+    if rows:
+        fields["reply_markup"] = json.dumps({"inline_keyboard": rows})
+    chunks: list[bytes] = []
+    for name, value in fields.items():
+        chunks.append(f"--{boundary}\r\nContent-Disposition: form-data; "
+                      f"name=\"{name}\"\r\n\r\n{value}\r\n".encode("utf-8"))
+    ctype = mimetypes.guess_type(args.photo_file)[0] or "image/png"
+    with open(args.photo_file, "rb") as f:
+        payload = f.read()
+    filename = args.photo_file.rsplit("/", 1)[-1]
+    chunks.append(f"--{boundary}\r\nContent-Disposition: form-data; "
+                  f"name=\"photo\"; filename=\"{filename}\"\r\n"
+                  f"Content-Type: {ctype}\r\n\r\n".encode("utf-8"))
+    chunks.append(payload)
+    chunks.append(f"\r\n--{boundary}--\r\n".encode("utf-8"))
+    body = b"".join(chunks)
+    req = urllib.request.Request(
+        api_url("sendPhoto"), data=body, method="POST",
+        headers={"Accept": "application/json",
+                 "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:2000]
+        raise RuntimeError(f"Telegram API {e.code}: {detail}") from e
+    out = json.loads(raw.decode("utf-8"))
+    if not out.get("ok"):
+        raise RuntimeError(f"Telegram API error: {out}")
+    result = out["result"]
+    print(json.dumps({"message_id": result.get("message_id"),
+                      "chat": result.get("chat")}, indent=2))
+    return 0
+
+
+def cmd_lockdown(args: argparse.Namespace) -> int:
+    """setMySettings (Bot API 10.5): lock the bot down for private use.
+
+    Disallows group adds, enables privacy mode, disables inline mode,
+    business connection, bot management, guest and join-request queries.
+    Settings not listed here stay unchanged.
+    """
+    params = {
+        "can_join_groups": False,
+        "can_read_all_group_messages": False,
+        "supports_inline_queries": False,
+        "can_connect_to_business": False,
+        "can_manage_bots": False,
+        "supports_guest_queries": False,
+        "supports_join_request_queries": False,
+    }
+    result = api_json("setMySettings", params)
+    print(json.dumps({"setMySettings": result, "applied": params}, indent=2))
+    return 0
+
+
+def _send_multipart_file(method: str, file_field: str, args, caption_ok: bool = True) -> int:
+    """Shared multipart sender for sendAnimation / sendVoice."""
+    import mimetypes
+    import uuid
+
+    boundary = "----tg" + uuid.uuid4().hex
+    fields: dict = {"chat_id": str(args.chat_id)}
+    if caption_ok and getattr(args, "caption", None):
+        fields["caption"] = args.caption
+        fields["parse_mode"] = "HTML"
+    rows = []
+    if getattr(args, "webapp_button", None):
+        label, _, url = args.webapp_button.partition("|")
+        rows.append([{"text": label, "web_app": {"url": url}}])
+    if getattr(args, "url_button", None):
+        label, _, url = args.url_button.partition("|")
+        rows.append([{"text": label, "url": url}])
+    if rows:
+        fields["reply_markup"] = json.dumps({"inline_keyboard": rows})
+    file_path = getattr(args, "file")
+    chunks: list[bytes] = []
+    for name, value in fields.items():
+        chunks.append(f"--{boundary}\r\nContent-Disposition: form-data; "
+                      f"name=\"{name}\"\r\n\r\n{value}\r\n".encode("utf-8"))
+    ctype = mimetypes.guess_type(file_path)[0] or "application/octet-stream"
+    with open(file_path, "rb") as f:
+        payload = f.read()
+    filename = file_path.rsplit("/", 1)[-1]
+    chunks.append(f"--{boundary}\r\nContent-Disposition: form-data; "
+                  f"name=\"{file_field}\"; filename=\"{filename}\"\r\n"
+                  f"Content-Type: {ctype}\r\n\r\n".encode("utf-8"))
+    chunks.append(payload)
+    chunks.append(f"\r\n--{boundary}--\r\n".encode("utf-8"))
+    body = b"".join(chunks)
+    req = urllib.request.Request(
+        api_url(method), data=body, method="POST",
+        headers={"Accept": "application/json",
+                 "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:2000]
+        raise RuntimeError(f"Telegram API {e.code}: {detail}") from e
+    out = json.loads(raw.decode("utf-8"))
+    if not out.get("ok"):
+        raise RuntimeError(f"Telegram API error: {out}")
+    result = out["result"]
+    print(json.dumps({"message_id": result.get("message_id"),
+                      "chat": result.get("chat")}, indent=2))
+    return 0
+
+
+def cmd_send_animation(args: argparse.Namespace) -> int:
+    return _send_multipart_file("sendAnimation", "animation", args)
+
+
+def cmd_send_voice(args: argparse.Namespace) -> int:
+    return _send_multipart_file("sendVoice", "voice", args, caption_ok=False)
+
+
+def cmd_delete(args: argparse.Namespace) -> int:
+    result = api_json("deleteMessage", {"chat_id": args.chat_id, "message_id": int(args.message_id)})
+    print(json.dumps({"deleted": result}))
+    return 0
+
+
+def cmd_me(_: argparse.Namespace) -> int:
+    print(json.dumps(api("getMe"), indent=2))
+    return 0
+
+
+def cmd_updates(args: argparse.Namespace) -> int:
+    params: dict = {"timeout": args.timeout}
+    if args.offset is not None:
+        params["offset"] = args.offset
+    updates = api("getUpdates", params)
+    slim = []
+    for u in updates:
+        msg = u.get("message") or u.get("edited_message") or {}
+        frm = msg.get("from") or {}
+        chat = msg.get("chat") or {}
+        slim.append(
+            {
+                "update_id": u.get("update_id"),
+                "chat_id": chat.get("id"),
+                "chat_type": chat.get("type"),
+                "username": frm.get("username"),
+                "first_name": frm.get("first_name"),
+                "text": (msg.get("text") or "")[:80],
+            }
+        )
+    print(json.dumps(slim, indent=2))
+    return 0
+
+
+def cmd_send(args: argparse.Namespace) -> int:
+    params = {"chat_id": args.chat_id, "text": args.text}
+    if args.parse_mode:
+        params["parse_mode"] = args.parse_mode
+    rows = []
+    if getattr(args, "webapp_button", None):
+        label, _, url = args.webapp_button.partition("|")
+        rows.append([{"text": label, "web_app": {"url": url}}])
+    if getattr(args, "url_button", None):
+        label, _, url = args.url_button.partition("|")
+        rows.append([{"text": label, "url": url}])
+    if rows:
+        params["reply_markup"] = {"inline_keyboard": rows}
+        result = api_json("sendMessage", params)
+    else:
+        result = api("sendMessage", params)
+    print(json.dumps({"message_id": result.get("message_id"), "chat": result.get("chat")}, indent=2))
+    return 0
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(prog="telegram")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("me", help="getMe: prove the token works")
+
+    u = sub.add_parser("updates", help="getUpdates: list recent bot conversations")
+    u.add_argument("--offset", type=int, default=None)
+    u.add_argument("--timeout", type=int, default=0)
+
+    s = sub.add_parser("send", help="sendMessage to a chat_id")
+    s.add_argument("chat_id")
+    s.add_argument("text")
+    s.add_argument("--parse-mode", default=None)
+    s.add_argument("--url-button", default=None, help='"Label|https://url" inline URL button under the message')
+    s.add_argument("--webapp-button", default=None, help='"Label|https://url" inline Web App button under the message (its own row, above the URL button)')
+
+    w = sub.add_parser("send-widget", help="sendWidget (Bot API 10.4) from an HTML file")
+    w.add_argument("chat_id")
+    w.add_argument("html_file")
+    w.add_argument("--caption", default=None)
+    w.add_argument("--chat-data", default=None)
+    w.add_argument("--url-button", default=None, help='"Label|https://url" inline URL button under the widget')
+    w.add_argument("--webapp-button", default=None, help='"Label|https://url" inline Web App button under the widget')
+    ph = sub.add_parser("send-photo", help="sendPhoto from an image file")
+    ph.add_argument("chat_id")
+    ph.add_argument("photo_file")
+    ph.add_argument("--caption", default=None)
+    ph.add_argument("--url-button", default=None, help='"Label|https://url" inline URL button under the photo')
+    ph.add_argument("--webapp-button", default=None, help='"Label|https://url" inline Web App button under the photo (its own row, above the URL button)')
+
+    an = sub.add_parser("send-animation", help="sendAnimation from an MP4 file")
+    an.add_argument("chat_id")
+    an.add_argument("file")
+    an.add_argument("--caption", default=None)
+    an.add_argument("--url-button", default=None, help='"Label|https://url" inline URL button under the animation')
+    an.add_argument("--webapp-button", default=None, help='"Label|https://url" inline Web App button under the animation (its own row, above the URL button)')
+
+    vo = sub.add_parser("send-voice", help="sendVoice from an OGG/Opus file")
+    vo.add_argument("chat_id")
+    vo.add_argument("file")
+    vo.add_argument("--url-button", default=None)
+    vo.add_argument("--webapp-button", default=None)
+
+    d = sub.add_parser("delete", help="deleteMessage")
+    d.add_argument("chat_id")
+    d.add_argument("message_id")
+
+    sub.add_parser("lockdown", help="setMySettings: lock the bot down (no groups, privacy on, inline off)")
+
+    args = p.parse_args()
+    if args.cmd == "me":
+        return cmd_me(args)
+    if args.cmd == "updates":
+        return cmd_updates(args)
+    if args.cmd == "send":
+        return cmd_send(args)
+    if args.cmd == "send-widget":
+        return cmd_send_widget(args)
+    if args.cmd == "send-photo":
+        return cmd_send_photo(args)
+    if args.cmd == "send-animation":
+        return cmd_send_animation(args)
+    if args.cmd == "send-voice":
+        return cmd_send_voice(args)
+    if args.cmd == "delete":
+        return cmd_delete(args)
+    if args.cmd == "lockdown":
+        return cmd_lockdown(args)
+    p.error("unknown command")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

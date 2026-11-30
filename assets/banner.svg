@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F5C63"/>
+      <stop offset=".55" stop-color="#0A2E2A"/>
+      <stop offset="1" stop-color="#04201E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#sky)"/>
+  <circle cx="980" cy="86" r="44" fill="#ffe98a"/>
+  <circle cx="980" cy="86" r="64" fill="#E8A838" opacity=".35"/>
+  <g fill="#ffffff" opacity=".92">
+    <ellipse cx="880" cy="104" rx="72" ry="20"/>
+    <ellipse cx="930" cy="94" rx="50" ry="18"/>
+  </g>
+  <path d="M0 208 Q75 188 150 208 T300 208 T450 208 T600 208 T750 208 T900 208 T1050 208 T1200 208 V300 H0 Z" fill="#12707a"/>
+  <path d="M0 240 Q75 222 150 240 T300 240 T450 240 T600 240 T750 240 T900 240 T1050 240 T1200 240 V300 H0 Z" fill="#0b4750"/>
+  <text x="60" y="118" font-family="system-ui, sans-serif" font-size="54" font-weight="700" fill="#F0EEE9">surf-forecast-telegram-bot</text>
+  <text x="62" y="162" font-family="system-ui, sans-serif" font-size="27" fill="#A7C4BC">A daily surf forecast on two animated cards, delivered by your own Telegram bot.</text>
+</svg>

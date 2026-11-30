@@ -1,0 +1,107 @@
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;color:var(--tg-theme-text-color)}
+.scene{border-radius:14px;overflow:hidden;line-height:0}
+@keyframes dr{from{transform:translateX(-5px)}to{transform:translateX(7px)}}
+@keyframes wv{from{transform:translateX(0)}to{transform:translateX(-14px)}}
+.cloud{animation:dr 7s ease-in-out infinite alternate}
+.wave2{animation:wv 3.5s ease-in-out infinite alternate}
+.strip{display:flex;border-top:1px solid var(--tg-theme-section-separator-color);border-bottom:1px solid var(--tg-theme-section-separator-color);padding:8px 0;margin:10px 0}
+.h{flex:1;min-width:0;text-align:center;font-size:.78em;line-height:1.5}.h b{font-size:1.05em}.h span{color:var(--tg-theme-hint-color)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--tg-theme-secondary-bg-color);border-radius:12px;padding:8px 10px;min-width:0}
+.tile .k{color:var(--tg-theme-hint-color);font-size:.7em;text-transform:uppercase;letter-spacing:.4px}
+.tile .v{font-size:1.05em;margin:2px 0}.tile .s{font-size:.78em;line-height:1.35}
+.bar{height:5px;border-radius:3px;background:var(--tg-theme-hint-color);margin-top:5px}
+.bar i{display:block;height:5px;border-radius:3px;background:var(--tg-theme-link-color)}
+.tide{color:var(--tg-theme-hint-color);font-size:.76em;text-align:center;margin-top:2px}
+.leave{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:var(--tg-theme-secondary-bg-color);text-align:center;font-size:.95em}
+.call{font-size:.9em;line-height:1.45;text-align:center;padding:8px 4px 0}
+.cam{width:100%;margin-top:9px;padding:8px;border:0;border-radius:9px;background:var(--tg-theme-button-color);color:var(--tg-theme-button-text-color)}
+.foot{margin-top:8px;color:var(--tg-theme-hint-color);font-size:.75em;text-align:center;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+
+.card{background:linear-gradient(180deg,#2f6fd0 0%,#4f97dd 55%,#7cc0f2 100%);border-radius:16px;padding:12px;color:#fff}
+body{color:#fff}
+.tile{background:rgba(255,255,255,.22)}
+.tile .k{color:rgba(255,255,255,.85)}
+.strip{border-color:rgba(255,255,255,.35)}
+.h span,.tide,.foot{color:rgba(255,255,255,.88)}
+.bar{background:rgba(255,255,255,.35)}.bar i{background:#fff}
+.leave{background:rgba(255,255,255,.22)}
+.cam{background:#ffffff;color:#2f6fd0}
+polyline{stroke:#ffffff}
+.scene{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+
+.card{background:linear-gradient(180deg,#0F5C63 0%,#0A2E2A 55%,#04201E 100%);color:#F0EEE9}
+body{color:#F0EEE9}
+.tile{background:rgba(240,238,233,.10)}
+.tile .k,.h span,.tide,.foot{color:#A7C4BC}
+.strip{border-color:rgba(167,196,188,.35)}
+.bar{background:rgba(167,196,188,.35)}.bar i{background:#E8A838}
+.leave{background:#E8A838;color:#221503}
+.cam{background:#F0EEE9;color:#04201E}
+polyline{stroke:#A9C6E8}
+.dot{background:rgba(240,238,233,.3)}
+.dot.on{background:#E8A838}
+.scene{box-shadow:inset 0 0 0 1px #175048}
+
+.panel{background:rgba(240,238,233,.10);border-radius:12px;padding:8px 10px;margin-top:8px}
+.strip{border:none;padding:2px 0}
+.call.panel{text-align:left;padding:10px 12px;margin:8px 0 0}
+.cam{background:rgba(240,238,233,.10);color:#F0EEE9}
+
+.out{position:relative;display:flex}
+.day{flex:1;min-width:0;text-align:center}
+.day+.day{border-left:1px solid rgba(167,196,188,.25)}
+.dl{font-size:.8em;color:#A7C4BC}
+.dr{font-size:1.0em;font-weight:700;margin:2px 0}
+.ar{font-size:.95em;letter-spacing:3px}
+.seg{display:flex;gap:3px;margin:6px 8px 2px}
+.seg i{flex:1;height:5px;border-radius:3px}
+
+svg text{font-family:system-ui,sans-serif}
+.tile{padding:10px 12px}
+.panel{padding:10px 12px}
+.leave{border-radius:12px;padding:10px}
+.cam{padding:10px;border-radius:12px}
+.plabel{font-size:.7em;letter-spacing:.6px;color:#A7C4BC;text-transform:uppercase;margin-bottom:3px}
+.call{text-align:left;font-size:.92em;line-height:1.5;margin:0;padding:0}
+.dl{font-size:.72em;letter-spacing:.6px;text-transform:uppercase}
+.seg i{height:6px}
+.h b{font-size:1.12em}
+
+.grid{margin-top:8px}
+.leave{margin-top:8px}
+.cam{margin-top:8px}
+.strip{margin:0;padding:0}
+
+.dk{font-size:.82em;color:#A7C4BC;margin-top:1px}
+
+body{font-size:14px}
+
+html,body{background:#04201E}
+</style>
+<div class="card">
+<div class="panel"><div style="font-size:.72em;letter-spacing:.6px;color:#A7C4BC">🌊 TIDE</div>
+<svg viewBox="0 0 320 118" width="100%" height="100">
+<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C6E8" stop-opacity=".38"/><stop offset="1" stop-color="#A9C6E8" stop-opacity=".04"/></linearGradient></defs>
+<rect x="84" y="6" width="78" height="94" fill="#A9C6E8" opacity=".08"/>
+<rect x="241" y="6" width="71" height="94" fill="#A9C6E8" opacity=".08"/>
+<path d="M6,37 L19,48 L32,63 L45,76 L58,85 L71,89 L84,86 L97,78 L110,67 L123,55 L136,47 L149,43 L163,45 L176,52 L189,60 L202,69 L215,75 L228,76 L241,71 L254,62 L267,50 L280,39 L293,31 L306,29 L306,100 L6,100 Z" fill="url(#tg)"/>
+<polyline fill="none" stroke="#A9C6E8" stroke-width="2" points="6,37 19,48 32,63 45,76 58,85 71,89 84,86 97,78 110,67 123,55 136,47 149,43 163,45 176,52 189,60 202,69 215,75 228,76 241,71 254,62 267,50 280,39 293,31 306,29"/>
+<g fill="#0A2E2A" stroke="#A9C6E8" stroke-width="2"><circle cx="72" cy="89" r="3.5"/><circle cx="151" cy="43" r="3.5"/><circle cx="223" cy="75" r="3.5"/><circle cx="304" cy="29" r="3.5"/></g>
+<text x="71.8695652173913" y="68" font-size="9.5" font-weight="600" fill="#F0EEE9" text-anchor="middle">05:03</text><text x="71.8695652173913" y="79" font-size="9" fill="#A7C4BC" text-anchor="middle">0.3 m</text>
+<text x="151.17391304347825" y="24" font-size="9.5" font-weight="600" fill="#F0EEE9" text-anchor="middle">11:08</text><text x="151.17391304347825" y="35" font-size="9" fill="#A7C4BC" text-anchor="middle">2.3 m</text>
+<text x="223.43478260869566" y="54" font-size="9.5" font-weight="600" fill="#F0EEE9" text-anchor="middle">16:40</text><text x="223.43478260869566" y="65" font-size="9" fill="#A7C4BC" text-anchor="middle">0.9 m</text>
+<text x="316" y="10" font-size="9.5" font-weight="600" fill="#F0EEE9" text-anchor="end">22:51</text><text x="316" y="21" font-size="9" fill="#A7C4BC" text-anchor="end">2.9 m</text>
+<g font-size="9" fill="#A7C4BC" text-anchor="middle"><text x="45" y="114">3am</text><text x="84" y="114">6am</text><text x="123" y="114">9am</text><text x="163" y="114">Noon</text><text x="202" y="114">3pm</text><text x="241" y="114">6pm</text><text x="280" y="114">9pm</text></g>
+</svg></div>
+<div class="leave">🛵 <b>Leave the villa ~07:20</b> · mid-tide push ~08:05</div>
+<div class="panel"><div class="plabel">👉 The call</div><p class="call">Early is the session: light wind, tide pushing in, out before the S wind at midday. Before sunset it is pushier, in by 17:45.</p></div>
+<div class="panel" style="position:relative;overflow:hidden"><svg style="position:absolute;left:0;top:20px;width:100%;opacity:.14" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 26 Q40 10 80 24 T160 22 T240 14 T320 20" stroke="#A9C6E8" fill="none" stroke-width="2"/></svg><div class="out"><div class="day"><div class="dl">Today</div><div class="dr">1.3–1.6 m</div><div class="dk">~270 kJ</div><div class="ar">↘ ↑ ↖</div><div class="seg"><i style="background:#8FD0B2"></i><i style="background:#8FD0B2"></i><i style="background:#4E9B7E"></i></div></div><div class="day"><div class="dl">Tomorrow</div><div class="dr">1.5–1.8 m</div><div class="dk">~800 kJ</div><div class="ar">↙ ← ↖</div><div class="seg"><i style="background:#4E9B7E"></i><i style="background:#E8A838"></i><i style="background:#4E9B7E"></i></div></div><div class="day"><div class="dl">Fri, 13 Nov</div><div class="dr">1.3–1.6 m</div><div class="dk">~579 kJ</div><div class="ar">← ↖ ↑</div><div class="seg"><i style="background:#8FD0B2"></i><i style="background:#4E9B7E"></i><i style="background:#4E9B7E"></i></div></div></div></div>
+
+</div>
+<script>
+function c(){try{TelegramWidget.openLink('https://example.com/live-cam')}catch(e){window.open('https://example.com/live-cam')}}
+try{TelegramWidget.ready()}catch(e){}
+</script>
