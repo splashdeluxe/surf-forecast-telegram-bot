@@ -104,6 +104,10 @@ Set `"mode"` under `send` in `config.json`, or pass `--mode`:
 
 Every spot has that one cam you check before you wax the board. Put its link in `config.json` as `cam_url` and card B arrives with a 🎥 Live cam button straight to it, so the forecast and the look at the water sit in the same message. No cam at your spot? Leave it empty and the button simply does not appear.
 
+## The morning voice note
+
+Some mornings you want to hear the surf, not read it. `examples/build-voice-script.py` turns the day's report into a short spoken script: the size, the swell, the energy, the leave time and the call, in that order. Speak it with any text-to-speech voice you like, save it as OGG/Opus, and `bin/telegram send-voice` drops it into the chat right after the cards. Ours goes out as a tiny beach radio station, station ident and all. Yours can sound however your mornings sound.
+
 ## Data
 
 One JSON file per day, one worked example with real numbers, every field explained in [docs/DATA-FORMAT.md](docs/DATA-FORMAT.md), including the honest part: energy has no universal unit, so pick one source and set your cap in it.
