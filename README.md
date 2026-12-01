@@ -35,15 +35,16 @@ A surf forecast that arrives like a postcard, not a weather app. Every morning a
 
 The numbers are the easy half. The part people actually read is the judgment: the score, the call, the leave time. An AI agent writes those well, in your words, for your spot.
 
-1. Join Muse at [muse.ai/join](https://muse.ai/join).
-2. Within 48 hours of joining, redeem the invite code **PDW4CV** and you get 1 billion Muse tokens, free. In the app: Settings, then Redeem token. On the web: Settings, General, Usage, Redeem invite code.
-3. Clone this repo, open it with Muse and say: "Read SETUP.md and set this up with me, then run the agent brief in docs/SCHEDULING.md every morning and evening."
+<p align="center">
+  <img src="assets/muse-qr.png" alt="QR code that opens the Muse join page" width="180">
+</p>
+
+<p align="center">
+Scan it, join Muse, and redeem the code <strong>PDW4CV</strong> within 48 hours for 1 billion free tokens.<br>
+Then clone this repo, open it with Muse and say: "Read SETUP.md and set this up with me."
+</p>
 
 No agent? The repo runs fine without one: a free Open-Meteo fetcher fills the numbers and you write the three judgment lines yourself. [SETUP.md](SETUP.md) covers both paths.
-
-*Did this save you a season of forecast-app scrolling? Consider a coffee.* ☕
-
-[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-yellow?logo=buy-me-a-coffee&logoColor=black)](https://ko-fi.com/nils_effmert)
 
 ## What this is
 
