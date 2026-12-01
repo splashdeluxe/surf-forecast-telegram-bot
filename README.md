@@ -40,6 +40,10 @@ Scan and start the original bot, live: <strong>Marina's Surf Forecast</strong> f
 The next forecast, 06:55 or 21:30 Bali time, comes to you, cards and radio voice note included.
 </p>
 
+<p align="center">
+Live examples: <a href="https://rtsp.me/embed/9Yt6SaRR/">🎥 the Batu Bolong cam</a> · <a href="assets/example-voice-note.mp3">🔊 the morning voice note</a>
+</p>
+
 ## What this is
 
 A small, readable system, not a platform: two HTML card templates, a fill script, two renderers, a Telegram sender, and one JSON file per day. It runs on a laptop, a home server or a small VPS. No database, no account with us, no build step beyond installing Chromium for the renderer.
