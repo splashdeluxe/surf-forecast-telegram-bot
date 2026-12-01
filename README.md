@@ -31,16 +31,13 @@ A surf forecast that arrives like a postcard, not a weather app. Every morning a
 
 <p align="center"><em>The two cards, filled with the worked example day from <a href="examples/data.example.json">examples/</a>. In the chat they move: the clouds drift and the sea rolls.</em></p>
 
-## Run this free with Muse
-
 <p align="center">
   <img src="assets/bot-qr.png" alt="QR code that opens Marina's Surf Forecast bot in Telegram" width="240">
 </p>
 
 <p align="center">
 Scan and start the original bot, live: <strong>Marina's Surf Forecast</strong> for Batu Bolong, Canggu.<br>
-The next forecast, 06:55 or 21:30 Bali time, comes to you, cards and radio voice note included.<br>
-Runs free with Muse: join at <a href="https://muse.ai/join">muse.ai/join</a>, redeem <strong>PDW4CV</strong> within 48 hours for 1 billion free tokens, and build your own.
+The next forecast, 06:55 or 21:30 Bali time, comes to you, cards and radio voice note included.
 </p>
 
 ## What this is
