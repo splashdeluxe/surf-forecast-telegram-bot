@@ -41,7 +41,7 @@ The next forecast, 06:55 or 21:30 Bali time, comes to you, cards and radio voice
 </p>
 
 <p align="center">
-Live examples: <a href="https://rtsp.me/embed/9Yt6SaRR/">🎥 the Batu Bolong cam</a> · <a href="assets/example-voice-note.mp3">🔊 the morning voice note</a>
+Live examples: <a href="https://rtsp.me/embed/9Yt6SaRR/">🎥 Times Beach live cam</a> · <a href="assets/example-voice-note.mp3">🔊 the morning voice note</a>
 </p>
 
 ## What this is
