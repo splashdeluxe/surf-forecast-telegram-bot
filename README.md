@@ -31,18 +31,18 @@ A surf forecast that arrives like a postcard, not a weather app. Every morning a
 
 <p align="center"><em>The two cards, filled with the worked example day from <a href="examples/data.example.json">examples/</a>. In the chat they move: the clouds drift and the sea rolls.</em></p>
 
-## Run this free with Muse
-
-The numbers are the easy half. The part people actually read is the judgment: the score, the call, the leave time. An AI agent writes those well, in your words, for your spot.
+## Scan and start
 
 <p align="center">
-  <img src="assets/muse-qr.png" alt="QR code that opens the Muse join page" width="180">
+  <img src="assets/bot-qr.png" alt="QR code that opens Marina's Surf Forecast bot in Telegram" width="240">
 </p>
 
 <p align="center">
-Scan it, join Muse, and redeem the code <strong>PDW4CV</strong> within 48 hours for 1 billion free tokens.<br>
-Then clone this repo, open it with Muse and say: "Read SETUP.md and set this up with me."
+This is the original bot, live: <strong>Marina's Surf Forecast</strong> for Batu Bolong, Canggu.<br>
+Scan, tap Start, and you are on the list: the next forecast, 06:55 or 21:30 Bali time, comes to you, animated cards and the morning radio voice note included.
 </p>
+
+Want the same for your own spot, with your own bot? That takes about 20 minutes with the [Setup guide](SETUP.md). It runs free with Muse: join at [muse.ai/join](https://muse.ai/join) and redeem the code **PDW4CV** within 48 hours for 1 billion free tokens, then open this repo with Muse and say "Read SETUP.md and set this up with me."
 
 No agent? The repo runs fine without one: a free Open-Meteo fetcher fills the numbers and you write the three judgment lines yourself. [SETUP.md](SETUP.md) covers both paths.
 
