@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-A surf forecast that arrives like a postcard, not a weather app. Every morning and evening, your own Telegram bot sends two animated cards: the swell, the wind, the tide curve, an energy read against your personal cap, and one plain call with a leave time. Built for one longboard spot in Bali, written so any spot can use it.
+A surf forecast that arrives like a postcard, not a weather app. Every morning and evening, your own Telegram bot sends two animated cards: the swell, the wind, the tide curve, an energy read against your personal cap, and one plain call with a leave time. Made for longboarders: built at one spot in Bali, written so any spot can use it.
 </p>
 
 <p align="center">⭐ <strong>If this bot gets you in the water more often, a star helps the next surfer find it.</strong></p>
@@ -36,7 +36,7 @@ A surf forecast that arrives like a postcard, not a weather app. Every morning a
 </p>
 
 <p align="center">
-Scan and start the original bot, live: <strong>Marina's Surf Forecast</strong> for Batu Bolong, Canggu.<br>
+Scan and start the original bot, live: <strong>Marina's Surf Forecast</strong> for Batu Bolong, Canggu, a forecast made for longboarders.<br>
 The next forecast, 06:55 or 21:30 Bali time, comes to you, cards and radio voice note included.
 </p>
 
