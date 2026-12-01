@@ -30,8 +30,6 @@ A surf forecast that arrives like a postcard, not a weather app. Every morning a
   <img src="assets/chat-cam-voice.png" alt="Under the cards in the chat: the Times Beach live cam button and the radio voice note" width="420">
 </p>
 
-<p align="center"><em>The real thing: this morning's forecast in the chat, the card, the cam button and the radio note under it. In the chat the cards move: the clouds drift and the sea rolls. A worked example day lives in <a href="examples/data.example.json">examples/</a>.</em></p>
-
 <p align="center">
 Live example: <a href="https://rtsp.me/embed/9Yt6SaRR/">🎥 Times Beach live cam</a> · <a href="https://raw.githubusercontent.com/splashdeluxe/surf-forecast-telegram-bot/main/assets/example-voice-note.mp3">🔊 the morning voice note</a>
 </p>
