@@ -32,16 +32,16 @@ A surf forecast that arrives like a postcard, not a weather app. Every morning a
 <p align="center"><em>The two cards, filled with the worked example day from <a href="examples/data.example.json">examples/</a>. In the chat they move: the clouds drift and the sea rolls.</em></p>
 
 <p align="center">
+Live example: <a href="https://rtsp.me/embed/9Yt6SaRR/">🎥 Times Beach live cam</a> · <a href="assets/example-voice-note.mp3">🔊 the morning voice note</a>
+</p>
+
+<p align="center">
   <img src="assets/bot-qr.png" alt="QR code that opens Marina's Surf Forecast bot in Telegram" width="240">
 </p>
 
 <p align="center">
 Scan and start the original bot, live: <strong>Marina's Surf Forecast</strong> for Batu Bolong, Canggu, a forecast made for longboarders.<br>
 The next forecast, 06:55 or 21:30 Bali time, comes to you, cards and radio voice note included.
-</p>
-
-<p align="center">
-Live example: <a href="https://rtsp.me/embed/9Yt6SaRR/">🎥 Times Beach live cam</a> · <a href="assets/example-voice-note.mp3">🔊 the morning voice note</a>
 </p>
 
 ## What this is
