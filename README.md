@@ -43,6 +43,15 @@ Scan and start the original bot, live: <strong>Marina's Surf Forecast</strong> f
 The next forecast, 06:55 or 21:30 Bali time, comes to you, cards and radio voice note included.
 </p>
 
+## Support
+
+This bot is free and stays free. If it earns a place in your mornings:
+
+- ⭐ Star the repo, it is how other surfers find it.
+- ☕ [Buy me a coffee](https://ko-fi.com/nils_effmert) if it saved you a forecast subscription. Never expected, always appreciated.
+
+Bugs and ideas: [issues](https://github.com/splashdeluxe/surf-forecast-telegram-bot/issues). Ports to other forecast sources and other card designs are welcome pull requests.
+
 ## What this is
 
 A small, readable system, not a platform: two HTML card templates, a fill script, two renderers, a Telegram sender, and one JSON file per day. It runs on a laptop, a home server or a small VPS. No database, no account with us, no build step beyond installing Chromium for the renderer.
@@ -108,15 +117,6 @@ Some mornings you want to hear the surf, not read it. `examples/build-voice-scri
 ## Data
 
 One JSON file per day, one worked example with real numbers, every field explained in [docs/DATA-FORMAT.md](docs/DATA-FORMAT.md), including the honest part: energy has no universal unit, so pick one source and set your cap in it.
-
-## Support
-
-This bot is free and stays free. If it earns a place in your mornings:
-
-- ⭐ Star the repo, it is how other surfers find it.
-- ☕ [Buy me a coffee](https://ko-fi.com/nils_effmert) if it saved you a forecast subscription. Never expected, always appreciated.
-
-Bugs and ideas: [issues](https://github.com/splashdeluxe/surf-forecast-telegram-bot/issues). Ports to other forecast sources and other card designs are welcome pull requests.
 
 ## License
 
