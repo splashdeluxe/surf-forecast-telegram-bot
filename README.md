@@ -25,7 +25,9 @@ A surf forecast that arrives like a postcard, not a weather app. Every morning a
 ---
 
 <p align="center">
-  <img src="assets/chat-example.png" alt="The forecast as it lands in Telegram: the card, the Times Beach live cam button and the radio voice note under it" width="380">
+  <img src="assets/real-card-a.png" alt="Card A from the live bot: hero size, hour strip, swell, wind, energy and sun tiles" width="420">
+  <img src="assets/real-card-b.png" alt="Card B from the live bot: tide curve, leave pill, the call, and a three-day outlook" width="420">
+  <img src="assets/chat-cam-voice.png" alt="Under the cards in the chat: the Times Beach live cam button and the radio voice note" width="420">
 </p>
 
 <p align="center"><em>The real thing: this morning's forecast in the chat, the card, the cam button and the radio note under it. In the chat the cards move: the clouds drift and the sea rolls. A worked example day lives in <a href="examples/data.example.json">examples/</a>.</em></p>
