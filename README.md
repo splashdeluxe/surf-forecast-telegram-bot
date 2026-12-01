@@ -100,6 +100,10 @@ Set `"mode"` under `send` in `config.json`, or pass `--mode`:
 - **widget**: live Telegram widgets (Bot API 10.4). Telegram currently gates these for most bots; the chain falls back to photo, then animation, then text, and picks widgets up automatically if the gate opens.
 - **text**: the plain report only.
 
+## Live cam
+
+Every spot has that one cam you check before you wax the board. Put its link in `config.json` as `cam_url` and card B arrives with a 🎥 Live cam button straight to it, so the forecast and the look at the water sit in the same message. No cam at your spot? Leave it empty and the button simply does not appear.
+
 ## Data
 
 One JSON file per day, one worked example with real numbers, every field explained in [docs/DATA-FORMAT.md](docs/DATA-FORMAT.md), including the honest part: energy has no universal unit, so pick one source and set your cap in it.
